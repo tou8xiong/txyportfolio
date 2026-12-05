@@ -7,7 +7,7 @@ export const PROFILE = {
   phone: "+856 20 7829 2260",
   cvHref: "/Xiong-CV.pdf",
   summary:
-    "Web and mobile application developer with hands-on experience building client projects in TypeScript, React, Next.js and Flutter. Currently developing apps and websites for clients at a digital agency. Focused on practical, user-friendly software that solves real problems for the people who use it.",
+    "Web and mobile developer graduating in 2027 with an IT diploma, with no classes now and looking for a full-time junior full-stack or frontend role, remote. I build complete products: a dental clinic management system in Lao and English, a productivity app, and client websites and apps for a digital agency. Focused on practical, user-friendly software that solves real problems for the people who use it.",
   motto: "Tech is my passion · Building is my drive · Growth is my goal.",
   highlights: [
     { value: "Flutter", label: "Mobile apps" },
