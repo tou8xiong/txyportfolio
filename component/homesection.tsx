@@ -34,7 +34,11 @@ export default function HomeSection() {
       >
         <motion.div variants={fadeLeft} className="order-2 md:order-1 text-center md:text-left">
 
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.02]">
+          <p className="inline-flex items-center gap-2 rounded-full border border-black/10 dark:border-white/10 bg-black/[0.03] dark:bg-white/5 px-4 py-1.5 font-mono text-xs tracking-wider text-gray-600 dark:text-gray-400">
+            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+            Open to full-time roles
+          </p>
+          <h1 className="mt-6 text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.02]">
             Hi, I&apos;m{" "}
             <span className="bg-linear-to-r from-accent via-accent-light to-accent-violet bg-clip-text text-transparent">
               {PROFILE.shortName}
