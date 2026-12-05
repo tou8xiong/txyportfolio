@@ -25,6 +25,7 @@ export const NAV_LINKS = [
 
 export const SOCIAL_LINKS = [
   { href: "https://github.com/tou8xiong", label: "GitHub", icon: "github" as const },
+  { href: "https://github.com/Xiongguyyang", label: "Work GitHub", icon: "github" as const },
   { href: "https://www.linkedin.com/in/xiong-yang-a509033b2", label: "LinkedIn", icon: "linkedin" as const },
   { href: "https://www.facebook.com/share/1Fmimk9RSG/", label: "Facebook", icon: "facebook" as const },
   { href: `mailto:${PROFILE.email}`, label: "Email", icon: "mail" as const },
