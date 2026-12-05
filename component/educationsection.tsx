@@ -2,44 +2,55 @@
 import { motion } from "framer-motion";
 import SectionHeading from "@/component/ui/SectionHeading";
 import SectionDivider from "@/component/ui/SectionDivider";
-import { EDUCATION_DATA } from "@/lib/data";
-import { stagger, fadeLeft } from "@/lib/variants";
-import { BsFire } from "react-icons/bs";
+import { EDUCATION_DATA, TRAINING_DATA } from "@/lib/data";
+import { fadeUp, stagger } from "@/lib/variants";
 
 export default function Education() {
   return (
-    <section id="education" className="py-16 md:py-24 px-4 sm:px-6">
-      <SectionHeading title="Education" subtitle="my learning journey" />
+    <section id="education" className="scroll-mt-16 px-4 sm:px-8 py-20 md:py-28">
+      <SectionHeading index="02" title="Education" subtitle="My learning journey" />
 
       <motion.div
         variants={stagger}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
-        className="max-w-2xl mx-auto relative"
+        className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2"
       >
-        {/* Vertical timeline line */}
-        <div className="absolute left-4 md:left-5 top-2 bottom-2 w-px bg-linear-to-b from-accent via-accent-violet to-transparent" />
-
-        <div className="space-y-8 md:space-y-10 pl-12 md:pl-16">
-          {EDUCATION_DATA.map((edu, i) => (
-            <motion.div key={i} variants={fadeLeft} className="relative">
-              {/* Timeline dot */}
-              <div
-                className={`absolute -left-9 md:-left-11 top-2 w-4 h-4 rounded-full border-2 border-accent transition-colors ${edu.current ? "bg-accent" : "bg-white dark:bg-gray-900"
-                  }`}
+        <div className="relative space-y-6 border-l border-black/15 dark:border-white/15 pl-8">
+          <p className="font-mono text-xs tracking-[0.2em] uppercase text-gray-500">Education</p>
+          {EDUCATION_DATA.map((item) => (
+            <motion.div key={item.degree} variants={fadeUp} className="relative">
+              <span
+                className={`absolute -left-[39px] top-6 h-3 w-3 rounded-full border-2 border-accent ${
+                  item.current ? "bg-accent" : "bg-white dark:bg-[#0d0d0d]"
+                }`}
               />
-
-              <div className="p-5 md:p-6 rounded-2xl bg-white dark:bg-gray-800 shadow-md border border-gray-100 dark:border-gray-700 hover:shadow-lg transition-shadow">
-                {edu.current && (
-                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent bg-accent/10 dark:bg-accent/15 px-2.5 py-0.5 rounded-full mb-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+              <div className="rounded-2xl border border-black/10 dark:border-white/10 bg-gray-50 dark:bg-white/[0.03] p-6 hover:border-accent/50 transition-colors">
+                {item.current ? (
+                  <span className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-2.5 py-0.5 font-mono text-xs text-accent">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
                     Current
                   </span>
-                )}
-                <h3 className="font-bold text-lg md:text-xl">{edu.degree}</h3>
-                <p className="text-base text-black dark:text-gray-400 mt-1">{edu.school}</p>
-                <p className="text-sm text-black dark:text-gray-500 mt-1">{edu.period}</p>
+                ) : null}
+                <h3 className="text-xl font-semibold">{item.degree}</h3>
+                <p className="mt-1 text-gray-700 dark:text-gray-300">{item.school}</p>
+                <p className="text-sm text-gray-500">{item.place}</p>
+                <p className="mt-3 font-mono text-xs text-gray-500">{item.period}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        <div className="relative space-y-6 border-l border-black/15 dark:border-white/15 pl-8">
+          <p className="font-mono text-xs tracking-[0.2em] uppercase text-gray-500">Training &amp; certificates</p>
+          {TRAINING_DATA.map((item) => (
+            <motion.div key={item.title} variants={fadeUp} className="relative">
+              <span className="absolute -left-[39px] top-6 h-3 w-3 rounded-full border-2 border-accent-violet bg-white dark:bg-[#0d0d0d]" />
+              <div className="rounded-2xl border border-black/10 dark:border-white/10 bg-gray-50 dark:bg-white/[0.03] p-6 hover:border-accent/50 transition-colors">
+                <h3 className="text-xl font-semibold">{item.title}</h3>
+                <p className="mt-1 text-gray-700 dark:text-gray-300">{item.provider}</p>
+                <p className="mt-3 font-mono text-xs text-gray-500">{item.period}</p>
               </div>
             </motion.div>
           ))}

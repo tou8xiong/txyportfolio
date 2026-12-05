@@ -18,6 +18,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   // Read persisted preference once on client mount
   useEffect(() => {
     const stored = localStorage.getItem("pagemode") ?? "dark";
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the saved theme can only be read in the browser after mount
     setPagemode(stored);
   }, []);
 

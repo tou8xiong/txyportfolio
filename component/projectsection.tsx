@@ -1,133 +1,113 @@
 "use client";
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { FiExternalLink, FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { motion } from "framer-motion";
+import { FiArrowUpRight } from "react-icons/fi";
 import SectionHeading from "@/component/ui/SectionHeading";
 import SectionDivider from "@/component/ui/SectionDivider";
-import { PROJECT_IMAGES, PROJECT_FEATURES, PROJECT_TECH } from "@/lib/data";
-import { fadeLeft, fadeRight } from "@/lib/variants";
+import ImageCarousel from "@/component/ui/ImageCarousel";
+import { CLIENT_PROJECTS, PERSONAL_PROJECTS, type Project } from "@/lib/data";
+import { fadeUp } from "@/lib/variants";
+
+const hostOf = (href: string) => new URL(href).host.replace(/^www\./, "");
+const linkLabel = (href: string) => (hostOf(href) === "github.com" ? "View on GitHub" : `Visit ${hostOf(href)}`);
+
+function FeaturedProject({ project, flip }: { project: Project; flip: boolean }) {
+  return (
+    <motion.article
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: "-80px" }}
+      className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14"
+    >
+      <ImageCarousel
+        images={project.images}
+        alt={`${project.name} screenshot`}
+        autoPlayMs={4500}
+        className={`shadow-2xl shadow-black/20 ${flip ? "lg:order-2" : ""}`}
+      />
+      <div className="space-y-5">
+        <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent">{project.kind}</p>
+        <h3 className="text-3xl md:text-4xl font-bold">{project.name}</h3>
+        <p className="text-base md:text-lg leading-relaxed text-gray-600 dark:text-gray-400">{project.summary}</p>
+        <ul className="space-y-2.5">
+          {project.features.map((feature) => (
+            <li key={feature} className="flex gap-3 text-sm md:text-base text-gray-700 dark:text-gray-300">
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+              {feature}
+            </li>
+          ))}
+        </ul>
+        <ul className="flex flex-wrap gap-2 pt-1">
+          {project.tech.map((tech) => (
+            <li
+              key={tech}
+              className="rounded-md border border-black/10 dark:border-white/10 bg-black/[0.03] dark:bg-white/5 px-2.5 py-1 font-mono text-xs text-gray-700 dark:text-gray-300"
+            >
+              {tech}
+            </li>
+          ))}
+        </ul>
+        <a
+          href={project.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-black hover:bg-accent-light transition-colors"
+        >
+          {linkLabel(project.href)} <FiArrowUpRight size={16} />
+        </a>
+      </div>
+    </motion.article>
+  );
+}
+
+function ClientCard({ project }: { project: Project }) {
+  return (
+    <motion.a
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+      whileHover={{ y: -4 }}
+      href={project.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group flex flex-col justify-between gap-8 rounded-2xl border border-black/10 dark:border-white/10 bg-gray-50 dark:bg-white/[0.03] p-6 md:p-8 hover:border-accent/60 transition-colors"
+    >
+      <div className="space-y-3">
+        <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent">
+          {project.kind}
+        </p>
+        <h3 className="text-2xl md:text-3xl font-bold">{project.name}</h3>
+        <p className="text-gray-600 dark:text-gray-400 leading-relaxed">{project.summary}</p>
+      </div>
+      <span className="inline-flex items-center justify-between rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-black/30 px-4 py-3 font-mono text-sm group-hover:border-accent/60 transition-colors">
+        {hostOf(project.href)}
+        <FiArrowUpRight size={18} className="text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      </span>
+    </motion.a>
+  );
+}
 
 export default function Project() {
-  const [current, setCurrent] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(
-      () => setCurrent((p) => (p + 1) % PROJECT_IMAGES.length),
-      4000
-    );
-    return () => clearInterval(timer);
-  }, []);
-
-  const next = () => setCurrent((p) => (p + 1) % PROJECT_IMAGES.length);
-  const prev = () => setCurrent((p) => (p - 1 + PROJECT_IMAGES.length) % PROJECT_IMAGES.length);
-
   return (
-    <section id="projectsection" className="py-16 md:py-24 px-4 sm:px-6">
-      <SectionHeading title="Projects" subtitle="what I've built" />
+    <section id="projectsection" className="scroll-mt-16 px-4 sm:px-8 py-20 md:py-28">
+      <SectionHeading index="01" title="Projects" subtitle="What I've built" />
 
-      <div className="max-w-5xl mx-auto flex flex-col lg:flex-row items-center gap-10 lg:gap-12">
-        {/* Carousel */}
-        <motion.div
-          variants={fadeLeft}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="relative w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl shrink-0 bg-gray-100 dark:bg-gray-800 border-4 border-yellow-500"
-        >
-          <div className="relative aspect-video overflow-hidden">
-            <AnimatePresence mode="wait">
-              <motion.img
-                key={current}
-                src={PROJECT_IMAGES[current]}
-                alt={`Project screenshot ${current + 1}`}
-                initial={{ opacity: 0, x: 40 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -40 }}
-                transition={{ duration: 0.4 }}
-                className="absolute inset-0 w-full h-full object-cover"
-              />
-            </AnimatePresence>
+      <div className="mx-auto max-w-6xl space-y-20 md:space-y-28">
+        {PERSONAL_PROJECTS.map((project, index) => (
+          <FeaturedProject key={project.id} project={project} flip={index % 2 === 1} />
+        ))}
+
+        <div>
+          <div className="mb-8 border-b border-black/10 dark:border-white/10 pb-4">
+            <h3 className="text-2xl md:text-3xl font-bold">Client work</h3>
           </div>
-
-          <button
-            onClick={prev}
-            aria-label="Previous slide"
-            className="absolute top-1/2 left-3 -translate-y-1/2 p-2 rounded-full bg-black/40 hover:bg-black/60 text-white transition-colors"
-          >
-            <FiChevronLeft size={22} />
-          </button>
-          <button
-            onClick={next}
-            aria-label="Next slide"
-            className="absolute top-1/2 right-3 -translate-y-1/2 p-2 rounded-full bg-black/40 hover:bg-black/60 text-white transition-colors"
-          >
-            <FiChevronRight size={22} />
-          </button>
-
-          {/* Pill indicators */}
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
-            {PROJECT_IMAGES.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setCurrent(i)}
-                aria-label={`Go to slide ${i + 1}`}
-                className={`rounded-full transition-all duration-300 ${i === current ? "w-5 h-2 bg-white" : "w-2 h-2 bg-white/50"
-                  }`}
-              />
+          <div className="grid gap-6 md:grid-cols-2">
+            {CLIENT_PROJECTS.map((project) => (
+              <ClientCard key={project.id} project={project} />
             ))}
           </div>
-        </motion.div>
-
-        {/* Project info */}
-        <motion.div
-          variants={fadeRight}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="space-y-5 w-full"
-        >
-          <div>
-            <h3 className="text-2xl md:text-3xl font-bold">Key Features</h3>
-            <a
-              href="https://www.todolifetask.xyz/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 mt-1 text-accent hover:text-accent-light text-base font-medium transition-colors"
-            >
-              Visit live project <FiExternalLink size={16} />
-            </a>
-          </div>
-
-          <div>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
-              {PROJECT_FEATURES.map((f) => (
-                <li
-                  key={f}
-                  className="flex items-center gap-2 text-base text-black dark:text-gray-300"
-                >
-                  <span className="w-2 h-2 rounded-full bg-accent-light shrink-0" />
-                  {f}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <p className="text-sm tracking-widest uppercase text-black dark:text-gray-400 mb-3 font-semibold">
-              Tech Stack
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {PROJECT_TECH.map((tech) => (
-                <span
-                  key={tech}
-                  className="px-3 py-1 text-sm bg-accent/10 text-accent rounded-full"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
-        </motion.div>
+        </div>
       </div>
 
       <SectionDivider />

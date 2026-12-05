@@ -1,29 +1,19 @@
-# Key Features - Project Portfolio
+# Xiong's portfolio
 
-**Project Name:** Key Features  
-**Project Type:** Productivity Web Application
+Personal portfolio of Touxiong Yang, a web and mobile application developer. Live at https://www.onlone.online/
 
-## Tech Stack
+## Stack
 
-- Next.js 16 with App Router
-- React 19
-- TypeScript
-- Tailwind CSS v4
-- Firebase Auth
-- Supabase
-- Redis
-- Radix UI
-- Lucide React icons
-- @imgly/background-removal
-- onnxruntime-web
-- pdf-lib
-- pdfjs-dist
+- Next.js 16 (App Router), React 19, TypeScript
+- Tailwind CSS v4, Framer Motion
+- Fonts: Space Grotesk, Inter, JetBrains Mono
 
-## Features
+## Scripts
 
-- Task Management - Create, view, and manage tasks with priority, type, deadline
-- AI Productivity Assistant - Personal AI chat for task help and suggestions
-- Productivity Dashboard - Study stats, Pomodoro timer, weekly progress
-- Notes & Ideas - Idea capture and rich text editor
-- PDF Tools - In-browser PDF annotation and image background removal
-- Firebase Authentication - Login and signup flows
+- `npm run dev` starts the dev server
+- `npm run lint` runs ESLint
+- `npm run build` creates the production build
+
+## CI
+
+`.github/workflows/ci.yml` runs lint and the production build on every push and pull request to `main` and `dev`.
